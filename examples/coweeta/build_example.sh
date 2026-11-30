@@ -335,6 +335,7 @@ ${E3SM_SRC_DIR}/cime/scripts/create_newcase \
     --res ELM_USRDAT \
     --mach "${MACHINE_NAME}" \
     --compiler "${COMPILER_NAME}" \
+    --driver mct \
     --compset "${COMPSET}"
 
 sed "s|DIN_LOC_CAMPAIGN|${DIN_LOC_CAMPAIGN}|g" \
@@ -476,6 +477,7 @@ ${E3SM_SRC_DIR}/cime/scripts/create_newcase \
     --res ELM_USRDAT \
     --mach "${MACHINE_NAME}" \
     --compiler "${COMPILER_NAME}" \
+    --driver mct \
     --compset "${COMPSET}"
 
 sed "s|DIN_LOC_CAMPAIGN|${DIN_LOC_CAMPAIGN}|g" \
@@ -569,6 +571,7 @@ ${E3SM_SRC_DIR}/cime/scripts/create_newcase \
     --res ELM_USRDAT \
     --mach "${MACHINE_NAME}" \
     --compiler "${COMPILER_NAME}" \
+    --driver mct \
     --compset "${COMPSET}"
 
 # Same logic as stage 2's stage-1b lookup above: prefer stage 2's latest
@@ -700,6 +703,7 @@ ${E3SM_SRC_DIR}/cime/scripts/create_newcase \
     --res ELM_USRDAT \
     --mach "${MACHINE_NAME}" \
     --compiler "${COMPILER_NAME}" \
+    --driver mct \
     --compset "${COMPSET_STAGE3B}"
 
 sed "s|DIN_LOC_CAMPAIGN|${DIN_LOC_CAMPAIGN}|g" \
