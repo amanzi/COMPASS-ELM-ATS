@@ -271,6 +271,10 @@
         <Parameter name="discretization primary" type="string" value="fv: default" />
       </ParameterList>
 
+      <ParameterList name="diffusion preconditioner" type="ParameterList">
+        <Parameter name="include Newton correction" type="bool" value="true"/>
+      </ParameterList>
+
       <ParameterList name="boundary conditions" type="ParameterList">
       </ParameterList>
 
