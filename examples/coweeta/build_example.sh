@@ -79,6 +79,19 @@ if [ "${USE_ATS}" != "FALSE" ]; then
 	echo " use_ats_ic = .true." >> user_nl_elm
     fi
     echo " domain_decomp_type = 'ats'" >> user_nl_elm
+
+    # Align ELM's vertical soil grid with the ATS mesh: coweeta.exo uses the
+    # same 15-layer / 10-soil-layer thickness vector as the other examples
+    # (ELM's exponential scalez=0.025/zecoeff=0.5 formula with nlevgrnd=15).
+    # ELM's USER_DEFINED soil-layer-structure path computes node depths as
+    # the midpoint of each thickness interval, matching ATS's cell-center
+    # convention exactly when given this same vector. See
+    # examples/build_example.sh for the shared rationale and the documented
+    # limitation if a different mesh resolution is introduced.
+    cat >> user_nl_elm <<EOF
+ soil_layerstruct_userdefined = 0.0175128179, 0.0275789693, 0.0454700332, 0.0749674110, 0.1236003651, 0.2037825510, 0.3359806264, 0.5539384054, 0.9132900316, 1.5057607014, 2.4825796970, 4.0930819526, 6.7483512780, 11.1261502942, 13.8511521420
+ soil_layerstruct_userdefined_nlevsoi = 10
+EOF
 fi
 
 # make sure there is a clean endline -- an extra doesn't hurt
