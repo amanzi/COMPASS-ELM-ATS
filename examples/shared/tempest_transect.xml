@@ -271,6 +271,10 @@
         <Parameter name="discretization primary" type="string" value="fv: default" />
       </ParameterList>
 
+      <ParameterList name="diffusion preconditioner" type="ParameterList">
+        <Parameter name="include Newton correction" type="bool" value="true"/>
+      </ParameterList>
+
       <ParameterList name="boundary conditions" type="ParameterList">
       </ParameterList>
 
@@ -296,7 +300,7 @@
         <Parameter name="evaluator type" type="string" value="transpiration distribution, relative permeability" />
         <Parameter name="potential transpiration key" type="string" value="surface-potential_transpiration" />
       </ParameterList>
-      <ParameterList name="surface-total_transpiration" type="ParameterList">
+      <ParameterList name="surface-transpiration" type="ParameterList">
         <Parameter name="evaluator type" type="string" value="column sum evaluator" />
         <Parameter name="summed key suffix" type="string" value="transpiration" />
       </ParameterList>
